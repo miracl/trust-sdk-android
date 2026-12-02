@@ -14,9 +14,16 @@ package com.miracl.trust.storage
 public interface UserStorage {
     /**
      * Prepares the user storage to be used.
-     * > Called once when the SDK is initialized.
+     *
+     * > Called once when the SDK is initialized (potentially on the main thread). Avoid performing
+     * > blocking I/O operations here; instead, initialize storage lazily on the first read/write
+     * > operation.
      */
-    public fun loadStorage()
+    @Deprecated(
+        message = "Storage initialization should be handled internally by the implementation (e.g., lazily on first access).",
+        level = DeprecationLevel.WARNING
+    )
+    public fun loadStorage() {}
 
     /**
      * Adds a registered user to the user storage.

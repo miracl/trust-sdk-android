@@ -6,9 +6,6 @@ import com.miracl.trust.storage.room.model.UserModel
 import kotlinx.coroutines.runBlocking
 
 internal class RoomUserStorage(private val userDatabase: UserDatabase) : UserStorage {
-    override fun loadStorage() {
-    }
-
     override fun add(user: UserDto) {
         runBlocking {
             userDatabase.userDao().insert(user.toUserModel())
