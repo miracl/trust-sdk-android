@@ -3,13 +3,31 @@ package com.miracl.trust.storage
 /**
  * ## A type representing storage
  * Already registered users will be kept in it between app launches.
- * >
- * Methods of this interface must not be called outside of the SDK, as they are intended
- * for internal use only.
  *
- * Note that this interface does not provide any data encryption. Developers must ensure data is encrypted as needed.
- * >
- * By default, this SDK uses a concrete implementation of this interface [RoomUserStorage][com.miracl.trust.storage.room.RoomUserStorage].
+ * > Methods of this interface must not be called outside the SDK, as they are intended
+ * > for internal use only.
+ *
+ * **Threading & Concurrency:**
+ * - All CRUD methods ([add], [update], [delete], [getUser], and [all]) are guaranteed to be
+ *   invoked by the SDK on a background thread, so implementations may safely perform blocking
+ *   I/O operations.
+ * - Because SDK operations may run concurrently on different worker threads, implementations
+ *   **must be thread-safe**.
+ *
+ * **Error Handling:**
+ * - If a storage operation fails, implementations should throw an [Exception]. The SDK catches
+ *   thrown exceptions and surfaces them wrapped in a [UserStorageException].
+ *
+ * **Uniqueness:**
+ * - A stored user is uniquely identified by the composite key of [userId][UserDto.userId]
+ *   and [projectId][UserDto.projectId].
+ *
+ * **Encryption:**
+ * - Note that this interface does not provide any data encryption. Developers must ensure data
+ *   is encrypted as needed.
+ *
+ * > By default, the SDK uses a concrete implementation of this interface
+ * > [RoomUserStorage][com.miracl.trust.storage.room.RoomUserStorage].
  */
 public interface UserStorage {
     /**
@@ -27,31 +45,42 @@ public interface UserStorage {
 
     /**
      * Adds a registered user to the user storage.
+     *
      * @param user The registered user.
      */
     public fun add(user: UserDto)
 
     /**
-     * Updates a registered user in the user storage.
+     * Updates an existing registered user in the user storage.
+     *
+     * If no matching user exists, this operation should be a no-op.
+     *
      * @param user The registered user to update.
      */
     public fun update(user: UserDto)
 
     /**
      * Deletes a registered user and its identities from the user storage.
+     *
+     * If no matching user exists, this operation should be a no-op.
+     *
      * @param user The registered user to delete.
      */
     public fun delete(user: UserDto)
 
     /**
      * Retrieves a registered user from the user storage.
+     *
      * @param userId The identifier of the user.
      * @param projectId The unique identifier of the MIRACL Trust project associated with the user.
+     * @return The matching [UserDto], or `null` if no such user exists.
      */
     public fun getUser(userId: String, projectId: String): UserDto?
 
     /**
-     * Returns all users from the user storage.
+     * Retrieves all registered users from the user storage.
+     *
+     * @return A list of all stored users, or an empty list if none exist.
      */
     public fun all(): List<UserDto>
 }
