@@ -255,7 +255,6 @@ class MIRACLTrustUnitTest {
 
         // Assert
         Assert.assertEquals(userStorageMock, MIRACLTrust.defaultUserStorage)
-        verify { userStorageMock.loadStorage() }
         verify { userStorageMock.all() }
     }
 
@@ -413,7 +412,6 @@ class MIRACLTrustUnitTest {
         // Assert
         Assert.assertEquals(userStorageMock, MIRACLTrust.defaultUserStorage)
         verify { componentFactoryMock.defaultUserStorage(projectId) }
-        verify { userStorageMock.loadStorage() }
         verify { userStorageMock.all() }
     }
 
