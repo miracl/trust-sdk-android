@@ -48,6 +48,7 @@ public class MIRACLTrust private constructor(
 ) {
     public companion object {
         private const val NOT_INITIALIZED_EXCEPTION = "MIRACLTrust SDK not initialized!"
+        private val LOCK = Any()
 
         @VisibleForTesting
         internal var configurationFactory: ConfigurationFactory = DefaultConfigurationFactory()
@@ -134,7 +135,7 @@ public class MIRACLTrust private constructor(
         @MIRACLTrustAuthenticatorApi
         public suspend fun getUsers(context: Context): List<User> {
             val userStorage =
-                defaultConfiguration?.userStorage ?: defaultUserStorage ?: synchronized(this) {
+                defaultConfiguration?.userStorage ?: defaultUserStorage ?: synchronized(LOCK) {
                     val userStorage = defaultConfiguration?.userStorage ?: defaultUserStorage
 
                     userStorage ?: RoomDatabaseModule(context, "").userStorage().also {
@@ -201,7 +202,7 @@ public class MIRACLTrust private constructor(
         miraclTrustCoroutineContext = configuration.miraclCoroutineContext
         miraclTrustScope = CoroutineScope(SupervisorJob() + configuration.miraclCoroutineContext)
 
-        userStorage = configuration.userStorage ?: defaultUserStorage ?: synchronized(this) {
+        userStorage = configuration.userStorage ?: defaultUserStorage ?: synchronized(LOCK) {
             defaultUserStorage ?: componentFactory.defaultUserStorage(projectId).also {
                 it.loadStorage()
                 defaultUserStorage = it
