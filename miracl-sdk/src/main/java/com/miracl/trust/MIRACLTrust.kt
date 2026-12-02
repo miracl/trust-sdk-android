@@ -84,6 +84,7 @@ public class MIRACLTrust private constructor(
                 "MIRACLTrust SDK: Project ID is missing. Pass a valid Project ID to Configuration.Builder."
             }
 
+            @Suppress("DEPRECATION")
             configuration.userStorage?.loadStorage()
             instance = MIRACLTrust(
                 projectId = projectId,
@@ -100,6 +101,7 @@ public class MIRACLTrust private constructor(
          */
         @MIRACLTrustAuthenticatorApi
         public fun setDefaultConfiguration(configuration: Configuration) {
+            @Suppress("DEPRECATION")
             configuration.userStorage?.loadStorage()
             this.defaultConfiguration = configuration
         }
@@ -138,7 +140,6 @@ public class MIRACLTrust private constructor(
                     val userStorage = defaultConfiguration?.userStorage ?: defaultUserStorage
 
                     userStorage ?: RoomDatabaseModule(context, "").userStorage().also {
-                        it.loadStorage()
                         defaultUserStorage = it
                     }
                 }
@@ -203,7 +204,6 @@ public class MIRACLTrust private constructor(
 
         userStorage = configuration.userStorage ?: defaultUserStorage ?: synchronized(this) {
             defaultUserStorage ?: componentFactory.defaultUserStorage(projectId).also {
-                it.loadStorage()
                 defaultUserStorage = it
             }
         }

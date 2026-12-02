@@ -668,8 +668,12 @@ public abstract interface class com/miracl/trust/storage/UserStorage {
 	public abstract fun all ()Ljava/util/List;
 	public abstract fun delete (Lcom/miracl/trust/storage/UserDto;)V
 	public abstract fun getUser (Ljava/lang/String;Ljava/lang/String;)Lcom/miracl/trust/storage/UserDto;
-	public abstract fun loadStorage ()V
+	public fun loadStorage ()V
 	public abstract fun update (Lcom/miracl/trust/storage/UserDto;)V
+}
+
+public final class com/miracl/trust/storage/UserStorage$DefaultImpls {
+	public static fun loadStorage (Lcom/miracl/trust/storage/UserStorage;)V
 }
 
 public final class com/miracl/trust/storage/UserStorageException : java/lang/Exception {
