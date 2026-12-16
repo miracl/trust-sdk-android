@@ -31,7 +31,7 @@ The MIRACL Trust Android SDK provides the following functionalities:
 
    ```kotlin
    dependencies {
-       implementation("com.miracl:trust-sdk-android:1.20.1")
+       implementation("com.miracl:trust-sdk-android:1.20.2")
    }
    ```
 
@@ -39,7 +39,7 @@ The MIRACL Trust Android SDK provides the following functionalities:
 
    ```groovy
    dependencies {
-       implementation "com.miracl:trust-sdk-android:1.20.1"
+       implementation "com.miracl:trust-sdk-android:1.20.2"
    }
    ```
 
