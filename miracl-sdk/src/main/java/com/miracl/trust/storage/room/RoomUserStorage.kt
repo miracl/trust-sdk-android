@@ -17,7 +17,10 @@ internal class RoomUserStorage(private val userDatabase: UserDatabase) : UserSto
 
     override fun update(user: UserDto) {
         runBlocking {
-            userDatabase.userDao().update(user.toUserModel())
+            val updatedRows = userDatabase.userDao().update(user.toUserModel())
+            if (updatedRows == 0) {
+                throw NoSuchElementException("User not found in storage.")
+            }
         }
     }
 

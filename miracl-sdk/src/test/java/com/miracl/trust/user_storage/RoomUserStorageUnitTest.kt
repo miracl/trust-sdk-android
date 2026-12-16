@@ -103,7 +103,7 @@ class RoomUserStorageUnitTest {
         val user = createUser()
 
         every { userDatabaseMock.userDao() } returns userDaoMock
-        coEvery { userDaoMock.update(any()) } returns Unit
+        coEvery { userDaoMock.update(any()) } returns 1
 
         val userStorage = RoomUserStorage(userDatabaseMock)
 
@@ -120,7 +120,7 @@ class RoomUserStorageUnitTest {
         val user = createUser()
 
         every { userDatabaseMock.userDao() } returns userDaoMock
-        coEvery { userDaoMock.update(any()) } returns Unit
+        coEvery { userDaoMock.update(any()) } returns 1
 
         val userStorage = RoomUserStorage(userDatabaseMock)
 
@@ -140,6 +140,20 @@ class RoomUserStorageUnitTest {
         Assert.assertEquals(user.token, userModel.token)
         Assert.assertEquals(user.dtas, userModel.dtas)
         Assert.assertEquals(user.publicKey, userModel.publicKey)
+    }
+
+    @Test(expected = NoSuchElementException::class)
+    fun `update should throw NoSuchElementException when user does not exist`() {
+        // Arrange
+        val user = createUser()
+
+        every { userDatabaseMock.userDao() } returns userDaoMock
+        coEvery { userDaoMock.update(any()) } returns 0
+
+        val userStorage = RoomUserStorage(userDatabaseMock)
+
+        // Act
+        userStorage.update(user)
     }
 
     @Test

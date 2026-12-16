@@ -15,7 +15,7 @@ internal interface UserDao {
     suspend fun insert(userModel: UserModel)
 
     @Update
-    suspend fun update(userModel: UserModel)
+    suspend fun update(userModel: UserModel): Int
 
     @Delete
     suspend fun delete(userModel: UserModel)
