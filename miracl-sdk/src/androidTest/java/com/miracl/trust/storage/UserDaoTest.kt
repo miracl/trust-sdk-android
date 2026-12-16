@@ -67,14 +67,24 @@ class UserDaoTest {
     fun testUpdateAndGetUser() = runBlocking {
         // Arrange
         userDao.insert(user)
+        val updatedUser = user.copy(token = byteArrayOf(55))
 
         // Act
-        val updatedUser = user.copy(token = byteArrayOf(55))
-        userDao.update(updatedUser)
+        val updatedRows = userDao.update(updatedUser)
 
         // Assert
+        assertEquals(1, updatedRows)
         val dbUser = userDao.get(updatedUser.userId, updatedUser.projectId)
         assertEquals(dbUser, updatedUser)
+    }
+
+    @Test
+    fun testUpdateNonExistingUser() = runBlocking {
+        // Act
+        val updatedRows = userDao.update(user)
+
+        // Assert
+        assertEquals(0, updatedRows)
     }
 
     @Test
