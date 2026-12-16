@@ -1,6 +1,7 @@
 package com.miracl.trust.storage
 
 import android.content.Context
+import android.database.sqlite.SQLiteConstraintException
 import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
 import com.miracl.trust.storage.room.UserDatabase
@@ -49,6 +50,16 @@ class UserDaoTest {
         // Assert
         val dbUser = userDao.get(user.userId, user.projectId)
         assertEquals(dbUser, user)
+    }
+
+    @Test(expected = SQLiteConstraintException::class)
+    fun testInsertExistingUser() = runBlocking {
+        // Arrange
+        val duplicateUser = user.copy(token = byteArrayOf(55))
+        userDao.insert(user)
+
+        // Act
+        userDao.insert(duplicateUser)
     }
 
     @Test

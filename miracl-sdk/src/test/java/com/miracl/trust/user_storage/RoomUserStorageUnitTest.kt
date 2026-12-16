@@ -1,5 +1,6 @@
 package com.miracl.trust.user_storage
 
+import android.database.sqlite.SQLiteConstraintException
 import androidx.room.withTransaction
 import com.miracl.trust.randomByteArray
 import com.miracl.trust.randomPinLength
@@ -80,6 +81,20 @@ class RoomUserStorageUnitTest {
         Assert.assertEquals(user.token, userModel.token)
         Assert.assertEquals(user.dtas, userModel.dtas)
         Assert.assertEquals(user.publicKey, userModel.publicKey)
+    }
+
+    @Test(expected = SQLiteConstraintException::class)
+    fun `add should propagate SQLiteConstraintException when user already exists`() {
+        // Arrange
+        val user = createUser()
+
+        every { userDatabaseMock.userDao() } returns userDaoMock
+        coEvery { userDaoMock.insert(any()) } throws SQLiteConstraintException()
+
+        val userStorage = RoomUserStorage(userDatabaseMock)
+
+        // Act
+        userStorage.add(user)
     }
 
     @Test
